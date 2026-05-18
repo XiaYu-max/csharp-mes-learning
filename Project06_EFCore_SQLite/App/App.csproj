@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>Project06</RootNamespace>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- EF Core SQLite：免安裝資料庫，一個 .db 檔即可（學習用） -->
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite"  Version="8.0.0" />
+    <!-- EF Core 工具（用 dotnet ef migrations add ...） -->
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design"  Version="8.0.0">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+</Project>

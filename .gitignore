@@ -1,0 +1,16 @@
+# Build output
+**/bin/
+**/obj/
+
+# SQLite DB files
+*.db
+*.db-shm
+*.db-wal
+
+# VS / Rider
+.vs/
+.idea/
+*.user
+
+# Generated PDF reports
+*.pdf
