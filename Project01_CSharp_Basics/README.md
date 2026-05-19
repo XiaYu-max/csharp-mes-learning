@@ -233,6 +233,61 @@ Console.WriteLine($"第一個產品：{productNames[0]}");
 
 ---
 
+### 補充：生成子（`yield`）與 LINQ 產生器範例
+
+以下範例示範 C# 中常用的「生成子／產生序列」與 LINQ 用法，等價於 Python 的 generator 或 list comprehension：
+
+- 同步生成子（`yield`）：延遲產生序列
+```csharp
+IEnumerable<string> GenerateWorkOrders()
+{
+    for (int i = 1; i <= 5; i++)
+        yield return $"WO-{DateTime.Now:yyyyMMdd}-{i:D3}";
+}
+
+foreach (var wo in GenerateWorkOrders())
+    Console.WriteLine(wo);
+```
+
+- LINQ 產生 List（像 Python 的 list comprehension）：
+```csharp
+var ids = new List<int> { 1, 2, 3, 4, 5 };
+var oddWorkOrders = ids
+    .Where(id => id % 2 == 1)
+    .Select(id => $"WO-{id:D3}")
+    .ToList(); // ToList() 會把延遲序列實體化成 List
+
+foreach (var w in oddWorkOrders) Console.WriteLine(w);
+```
+
+- 由 List 產生 Dictionary（示範 ToDictionary）：
+```csharp
+var products = new List<string> { "PCB-A", "Fan-60mm", "PSU-500W" };
+var productIndex = products
+    .Select((name, idx) => new { name, idx })
+    .ToDictionary(x => x.name, x => x.idx + 1);
+
+Console.WriteLine(productIndex["Fan-60mm"]); // 2
+```
+
+- 非同步生成子（簡介，需 C# 8+ 與 async context）：
+```csharp
+async IAsyncEnumerable<int> GenAsync()
+{
+    for (int i = 0; i < 3; i++)
+    {
+        await Task.Delay(100);
+        yield return i;
+    }
+}
+
+await foreach (var n in GenAsync())
+    Console.WriteLine(n);
+```
+
+提示：這些範例可複製到 `Program.cs` 測試；若只想建立延遲序列（不立即計算），不要呼叫 `ToList()`。
+
+
 ## 練習題
 
 > 完成全部 5 題，才算完成 Project 01！  
